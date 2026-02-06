@@ -9,10 +9,16 @@ class GetRequestsUseCase(
     suspend operator fun invoke(): Result<List<Request>> {
         return try {
             val requests = repository.getAllRequests()
-            if (requests.isEmpty()) {
-                Result.failure(Exception("No se encontraron solicitudes"))
+
+            val activeRequests = requests.filter {
+                it.unidadesRequeridas > 0 &&
+                        it.estado != "Cubierta"
+            }
+
+            if (activeRequests.isEmpty()) {
+                Result.failure(Exception("No hay solicitudes activas"))
             } else {
-                Result.success(requests)
+                Result.success(activeRequests)
             }
         } catch (e: Exception) {
             Result.failure(e)

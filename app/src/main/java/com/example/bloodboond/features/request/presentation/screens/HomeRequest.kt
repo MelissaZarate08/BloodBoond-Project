@@ -33,19 +33,12 @@ fun HomeRequestScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var showAddModal by remember { mutableStateOf(false) }
 
-    // CORRECCIÓN CLAVE: Filtramos la lista aquí.
-    // Solo pasamos a la vista las que tienen unidades pendientes.
-    // Al usar 'remember', evitamos recálculos innecesarios.
-    val solicitudesActivas = remember(uiState.requests) {
-        uiState.requests.filter { it.unidadesRequeridas > 0 }
-    }
-
     LaunchedEffect(Unit) {
         viewModel.loadAllRequests()
     }
 
     Scaffold(
-        containerColor = Color(0xFFF9F9F9), // Fondo gris muy suave
+        containerColor = Color(0xFFF9F9F9),
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
@@ -101,7 +94,6 @@ fun HomeRequestScreen(
         ) {
             Spacer(modifier = Modifier.height(20.dp))
 
-            // CABECERA DE BIENVENIDA
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = "Hola, ${userName ?: "Usuario"}",
@@ -133,7 +125,6 @@ fun HomeRequestScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // LÓGICA DE ESTADOS Y LISTA
             when {
                 uiState.isLoading -> {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -145,8 +136,7 @@ fun HomeRequestScreen(
                         Text("Error: ${uiState.error}", color = Color.Red)
                     }
                 }
-                // Usamos la lista filtrada 'solicitudesActivas' para verificar si está vacía
-                solicitudesActivas.isEmpty() -> {
+                uiState.requests.isEmpty() -> {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(Icons.Default.VolunteerActivism, contentDescription = null, tint = Color.LightGray, modifier = Modifier.size(60.dp))
@@ -160,11 +150,9 @@ fun HomeRequestScreen(
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                         contentPadding = PaddingValues(bottom = 100.dp)
                     ) {
-                        // IMPORTANTE: Usamos 'items' con 'key'.
-                        // La 'key' ayuda a Compose a entender qué item se borró para reacomodar la lista correctamente.
+
                         items(
-                            items = solicitudesActivas,
-                            key = { it.id } // Asegúrate que tu entidad Request tenga un 'val id: Int'
+                            items = uiState.requests,                            key = { it.id }
                         ) { request ->
                             RequestCard(
                                 request = request,

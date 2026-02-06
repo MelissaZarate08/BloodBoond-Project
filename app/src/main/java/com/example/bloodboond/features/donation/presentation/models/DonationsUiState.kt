@@ -1,9 +1,7 @@
-package com.example.bloodboond.features.donation.presentation.screens
+package com.example.bloodboond.features.donation.presentation.models
 
 import com.example.bloodboond.features.donation.domain.entities.Donation
-import com.example.bloodboond.features.donation.presentation.models.DonationUiModel
 import com.example.bloodboond.features.request.domain.entities.Request
-
 
 data class DonationsUiState(
     val isLoading: Boolean = false,

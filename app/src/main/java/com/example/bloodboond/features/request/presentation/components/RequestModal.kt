@@ -42,13 +42,13 @@ fun AddRequestModal(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = Color.White // Fondo blanco limpio
+        containerColor = Color.White
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp)
-                .padding(bottom = 50.dp), // Espacio abajo
+                .padding(bottom = 50.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
@@ -68,7 +68,6 @@ fun AddRequestModal(
                 colors = customInputColors
             )
 
-            // Selector de Sangre con estilo
             ExposedDropdownMenuBox(
                 expanded = expanded,
                 onExpandedChange = { expanded = !expanded }

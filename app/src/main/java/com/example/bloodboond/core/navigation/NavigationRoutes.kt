@@ -5,6 +5,5 @@ object NavigationRoutes {
     const val AUTH = "auth"
     const val HOME_REQUEST = "home_request"
     const val REQUESTS = "requests"
-    const val DONATIONS = "donations"
-
+    const val DONATIONS_LIST = "donations_list"
 }

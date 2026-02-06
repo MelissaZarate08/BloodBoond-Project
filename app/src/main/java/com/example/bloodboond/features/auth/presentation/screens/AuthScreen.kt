@@ -143,7 +143,6 @@ fun AuthScreen(
                         modifier = Modifier.fillMaxWidth().height(50.dp),
                         enabled = !uiState.isLoading,
                         shape = RoundedCornerShape(25.dp),
-                        // CORRECCIÓN AQUÍ: Forzamos el blanco puro
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primary,
                             contentColor = Color.White

@@ -44,7 +44,7 @@ android {
     productFlavors{
         create("dev"){
             dimension = "enviroment"
-            buildConfigField("String", "BASE_URL", "\"http://192.168.1.150:3000/\"")
+            buildConfigField("String", "BASE_URL", "\"http://10.14.0.147:3000/\"")
             resValue("string", "app_name", "Donacion Sangre")
 
         }

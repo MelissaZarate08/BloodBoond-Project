@@ -28,10 +28,9 @@ fun DonationCard(
 ) {
     val donation = donationUi.donation
 
-    // Configuración de colores según estado
     val (statusBgColor, statusTextColor) = when (donation.estado) {
-        "Completada" -> Color(0xFFE8F5E9) to Color(0xFF2E7D32) // Verde suave / Verde fuerte
-        else -> Color(0xFFFFF3E0) to Color(0xFFEF6C00) // Naranja suave / Naranja fuerte
+        "Completada" -> Color(0xFFE8F5E9) to Color(0xFF2E7D32)
+        else -> Color(0xFFFFF3E0) to Color(0xFFEF6C00)
     }
 
     Card(
@@ -46,7 +45,6 @@ fun DonationCard(
                 .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // COLUMNA IZQUIERDA: TIPO DE SANGRE (Círculo Rojo)
             Box(
                 modifier = Modifier
                     .size(60.dp)
@@ -64,9 +62,7 @@ fun DonationCard(
 
             Spacer(modifier = Modifier.width(16.dp))
 
-            // COLUMNA CENTRAL: DATOS
             Column(modifier = Modifier.weight(1f)) {
-                // Nombre del Paciente
                 Text(
                     text = donation.pacienteNombre ?: "Paciente",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
@@ -75,7 +71,6 @@ fun DonationCard(
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                // Icono y etiqueta pequeña
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Person, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(4.dp))
@@ -88,7 +83,6 @@ fun DonationCard(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Badge de Cantidad Donada (Resaltado)
                 Surface(
                     color = statusBgColor,
                     shape = RoundedCornerShape(6.dp)
@@ -103,12 +97,10 @@ fun DonationCard(
                 }
             }
 
-            // COLUMNA DERECHA: ACCIONES
             Column(
                 horizontalAlignment = Alignment.End,
                 verticalArrangement = Arrangement.Center
             ) {
-                // Botón Editar
                 IconButton(
                     onClick = onEditClick,
                     modifier = Modifier.size(36.dp)
@@ -121,7 +113,6 @@ fun DonationCard(
                     )
                 }
 
-                // Botón Eliminar
                 IconButton(
                     onClick = onDelete,
                     modifier = Modifier.size(36.dp)
@@ -129,7 +120,7 @@ fun DonationCard(
                     Icon(
                         imageVector = Icons.Default.Delete,
                         contentDescription = "Eliminar",
-                        tint = Color(0xFFE53935), // Rojo error suave
+                        tint = Color(0xFFE53935),
                         modifier = Modifier.size(20.dp)
                     )
                 }

@@ -9,7 +9,7 @@ import com.example.bloodboond.features.donation.domain.usecases.GetDonationByIdU
 import com.example.bloodboond.features.donation.domain.usecases.GetDonationsUseCase
 import com.example.bloodboond.features.donation.domain.usecases.UpdateDonationUseCase
 import com.example.bloodboond.features.donation.presentation.models.DonationUiModel
-import com.example.bloodboond.features.donation.presentation.screens.DonationsUiState
+import com.example.bloodboond.features.donation.presentation.models.DonationsUiState
 import com.example.bloodboond.features.request.domain.entities.Request
 import com.example.bloodboond.features.request.domain.repositories.RequestsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,13 +37,13 @@ class DonationsViewModel(
                 donationsResult.fold(
                     onSuccess = { donations ->
                         val requests = requestRepository.getAllRequests()
-
                         val donationsUi = mapDonationsWithRequests(donations, requests)
 
                         _uiState.update { currentState ->
                             currentState.copy(
                                 isLoading = false,
                                 donations = donations,
+                                requests = requests,
                                 donationsUi = donationsUi,
                                 error = null
                             )
@@ -58,10 +58,6 @@ class DonationsViewModel(
             }
         }
     }
-    suspend fun loadAllRequestsForUi(): List<Request> {
-        return requestRepository.getAllRequests()
-    }
-
 
     fun loadDonationById(id: Int) {
         _uiState.update { it.copy(isLoading = true) }
@@ -81,7 +77,8 @@ class DonationsViewModel(
             }
         }
     }
-    fun mapDonationsWithRequests(
+
+    private fun mapDonationsWithRequests(
         donations: List<Donation>,
         requests: List<Request>
     ): List<DonationUiModel> {
@@ -91,13 +88,12 @@ class DonationsViewModel(
                 val unidadesRestantes = request.unidadesRequeridas - donation.cantidad
                 DonationUiModel(
                     donation = donation,
-                    unidadesRequeridas = unidadesRestantes.coerceAtLeast(0), // no ir negativo
+                    unidadesRequeridas = unidadesRestantes.coerceAtLeast(0),
                     cantidad = donation.cantidad
                 )
             } else null
         }
     }
-
 
     fun createDonation(donation: Donation) {
         _uiState.update { it.copy(isLoading = true) }
